@@ -20,9 +20,9 @@
     /* ─── Core Variables & Fonts ─── */
     :root {
       --bg: #030712;
-      --cosmic-orange: #ff6b00;
-      --cosmic-amber: #ffa500;
-      --cosmic-flare: #ff3d00;
+      --cosmic-orange: #10b981;
+      --cosmic-amber: #34d399;
+      --cosmic-flare: #059669;
       --grid-line: rgba(255,255,255,0.045);
       --border-soft: rgba(255,255,255,0.06);
     }
@@ -80,7 +80,7 @@
       -webkit-background-clip: text; background-clip: text;
       color: transparent;
       animation: shimmer 6s linear infinite;
-      filter: drop-shadow(0 0 24px rgba(255,107,0,0.25));
+      filter: drop-shadow(0 0 24px rgba(16,185,129,0.25));
     }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
@@ -91,14 +91,14 @@
     }
     .spotlight-card::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(400px circle at var(--mx, -500px) var(--my, -500px), rgba(255,107,0,0.12), transparent 45%);
+      background: radial-gradient(400px circle at var(--mx, -500px) var(--my, -500px), rgba(16,185,129,0.12), transparent 45%);
       opacity: 0; transition: opacity .35s ease; z-index: 0;
     }
     .spotlight-card:hover::before { opacity: 1; }
     .spotlight-card:hover { 
       transform: translateY(-6px); 
-      border-color: rgba(255,107,0,0.35); 
-      box-shadow: 0 25px 50px -15px rgba(255,107,0,0.25); 
+      border-color: rgba(16,185,129,0.35); 
+      box-shadow: 0 25px 50px -15px rgba(16,185,129,0.25); 
     }
     .card-content { position: relative; z-index: 10; }
 
@@ -108,13 +108,13 @@
 
     /* ─── Icon Glow Box ─── */
     .mh-logo-box {
-      background: linear-gradient(135deg, rgba(255,107,0,0.1), rgba(255,165,0,0.1));
-      border: 1px solid rgba(255,107,0,0.3);
-      box-shadow: inset 0 0 24px rgba(255,107,0,0.15), 0 0 40px -10px rgba(255,107,0,0.4);
+      background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(52,211,153,0.1));
+      border: 1px solid rgba(16,185,129,0.3);
+      box-shadow: inset 0 0 24px rgba(16,185,129,0.15), 0 0 40px -10px rgba(16,185,129,0.4);
     }
   </style>
 </head>
-<body class="selection:bg-orange-500/30 selection:text-orange-200">
+<body class="selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="orb a" aria-hidden="true"></div>
@@ -144,14 +144,14 @@
         <a href="hprcscanner" class="reveal glass spotlight-card rounded-[2rem] p-8 group block no-underline" style="transition-delay: 100ms;">
           <div class="card-content flex flex-col h-full">
             <div class="flex items-center justify-between mb-6">
-              <div class="w-14 h-14 rounded-2xl flex items-center justify-center bg-orange-500/10 border border-orange-500/20 shadow-inner group-hover:scale-110 transition-transform duration-500 overflow-hidden">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 shadow-inner group-hover:scale-110 transition-transform duration-500 overflow-hidden">
                <img src="https://mhinnovix.github.io/assets/HPRCScannerLogo.png" alt="HPRC Scanner Logo" class="w-full h-full object-contain p-1 rounded-2xl">
               </div>
-              <div class="w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
+              <div class="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
               </div>
             </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">HPRC Scanner</h3>
+            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">HPRC Scanner</h3>
             <p class="text-slate-400 text-sm leading-relaxed">
               AI-powered marks entry & portal automation.
             </p>
@@ -161,26 +161,38 @@
         <a href="teacherspace" class="reveal glass spotlight-card rounded-[2rem] p-8 group block no-underline" style="transition-delay: 200ms;">
           <div class="card-content flex flex-col h-full">
             <div class="flex items-center justify-between mb-6">
-              <div class="w-14 h-14 rounded-2xl flex items-center justify-center bg-orange-500/10 border border-orange-500/20 shadow-inner group-hover:scale-110 transition-transform duration-500 overflow-hidden">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 shadow-inner group-hover:scale-110 transition-transform duration-500 overflow-hidden">
                 <img src="https://mhinnovix.github.io/assets/TeacherSpaceLogo.png" alt="Teacher Space Logo" class="w-full h-full object-contain p-1 rounded-2xl">
               </div>
-              <div class="w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
+              <div class="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
               </div>
             </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">Teacher Space</h3>
+            <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Teacher Space</h3>
             <p class="text-slate-400 text-sm leading-relaxed">
               Leave register, salary tools, GPS camera &amp; school utilities.
             </p>
           </div>
         </a>
 
+        <div class="reveal glass-strong rounded-[2rem] p-8 opacity-60 cursor-not-allowed border-dashed border-white/20 md:col-span-2" style="transition-delay: 300ms;">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center bg-white/5 border border-white/10 text-slate-500 shadow-inner">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-slate-300 mb-2">More Apps Coming...</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">
+            New projects are under development.
+          </p>
+        </div>
+
       </div>
     </main>
 
     <footer class="reveal w-full text-center py-8 border-t border-white/5 text-slate-500 text-xs tracking-wide" style="transition-delay: 300ms;">
       <p class="mb-2 uppercase">© <span id="year"></span> MH Innovix. All rights reserved.</p>
-      <p>Contact: <a href="mailto:mhinnovix@gmail.com" class="text-orange-500/80 hover:text-orange-400 transition-colors">mhinnovix@gmail.com</a> &middot; <a href="legal" class="text-slate-400 hover:text-orange-400 transition-colors">Legal &amp; Privacy</a></p>
+      <p>Contact: <a href="mailto:mhinnovix@gmail.com" class="text-emerald-500/80 hover:text-emerald-400 transition-colors">mhinnovix@gmail.com</a> &middot; <a href="legal" class="text-slate-400 hover:text-emerald-400 transition-colors">Legal &amp; Privacy</a></p>
     </footer>
 
   </div>
@@ -210,7 +222,7 @@
       });
     });
 
-    // Canvas Scroll Comet Effect (Modified for Cosmic Orange Theme)
+    // Canvas Scroll Comet Effect (Modified for Emerald Green Theme)
     (function () {
       const canvas = document.getElementById('cometCanvas');
       const ctx = canvas.getContext('2d');
@@ -258,7 +270,7 @@
           life: 1, 
           decay: 0.012 + Math.random() * 0.015,
           size: 1.4 + Math.random() * 1.8,
-          hue: Math.random() < 0.55 ? 24 : 38 // Cosmic Orange / Gold Amber ranges
+          hue: 140 + Math.random() * 25 // Emerald Green hue range
         });
       }
 
@@ -296,9 +308,9 @@
         const headR = comet.radius + Math.min(3, comet.vy * 0.15);
         const headGrad = ctx.createRadialGradient(comet.x, comet.y, 0, comet.x, comet.y, headR * 8);
         headGrad.addColorStop(0, 'rgba(255,255,255,1)');
-        headGrad.addColorStop(0.25, 'rgba(255,200,140,0.95)');
-        headGrad.addColorStop(0.6, 'rgba(255,107,0,0.3)');
-        headGrad.addColorStop(1, 'rgba(255,107,0,0)');
+        headGrad.addColorStop(0.25, 'rgba(209,250,229,0.95)');
+        headGrad.addColorStop(0.6, 'rgba(16,185,129,0.3)');
+        headGrad.addColorStop(1, 'rgba(16,185,129,0)');
         ctx.fillStyle = headGrad;
         ctx.beginPath(); ctx.arc(comet.x, comet.y, headR * 8, 0, Math.PI * 2); ctx.fill();
         
