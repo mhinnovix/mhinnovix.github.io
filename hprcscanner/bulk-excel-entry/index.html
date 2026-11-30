@@ -11,81 +11,6 @@
   <title>Bulk Excel Entry Process — HPRC Scanner</title>
   <meta name="description" content="Step-by-step guide on how to auto-fill SMS portal Excel files using the HPRC Scanner App.">
 
-  <!-- Random Theme Selector Script (Executes before render) -->
-  <script>
-    (function() {
-      const themes = [
-        {
-          name: 'Sunset orange',
-          primary: '#ff6b00',
-          primaryRgb: '255, 107, 0',
-          secondary: '#ffa500',
-          secondaryRgb: '255, 165, 0',
-          flare: '#ff3d00',
-          flareRgb: '255, 61, 0',
-          light: '#ffedd5',
-          hueRange: [20, 38]
-        },
-        {
-          name: 'Emerald green',
-          primary: '#10b981',
-          primaryRgb: '16, 185, 129',
-          secondary: '#34d399',
-          secondaryRgb: '52, 211, 153',
-          flare: '#059669',
-          flareRgb: '5, 150, 105',
-          light: '#d1fae5',
-          hueRange: [140, 165]
-        },
-        {
-          name: 'Crimson red',
-          primary: '#f43f5e',
-          primaryRgb: '244, 63, 94',
-          secondary: '#fb7185',
-          secondaryRgb: '251, 113, 133',
-          flare: '#e11d48',
-          flareRgb: '225, 29, 72',
-          light: '#ffe4e6',
-          hueRange: [345, 355]
-        },
-        {
-          name: 'Royal purple',
-          primary: '#a855f7',
-          primaryRgb: '168, 85, 247',
-          secondary: '#c084fc',
-          secondaryRgb: '192, 132, 252',
-          flare: '#7e22ce',
-          flareRgb: '126, 34, 206',
-          light: '#f3e8ff',
-          hueRange: [265, 285]
-        },
-        {
-          name: 'Classic blue',
-          primary: '#3b82f6',
-          primaryRgb: '59, 130, 246',
-          secondary: '#60a5fa',
-          secondaryRgb: '96, 165, 250',
-          flare: '#1d4ed8',
-          flareRgb: '29, 78, 216',
-          light: '#dbeafe',
-          hueRange: [210, 230]
-        }
-      ];
-
-      const selectedTheme = themes[Math.floor(Math.random() * themes.length)];
-      window.__SELECTED_THEME__ = selectedTheme;
-
-      const root = document.documentElement;
-      root.style.setProperty('--cosmic-orange', selectedTheme.primary);
-      root.style.setProperty('--cosmic-amber', selectedTheme.secondary);
-      root.style.setProperty('--cosmic-flare', selectedTheme.flare);
-      root.style.setProperty('--theme-primary-rgb', selectedTheme.primaryRgb);
-      root.style.setProperty('--theme-secondary-rgb', selectedTheme.secondaryRgb);
-      root.style.setProperty('--theme-flare-rgb', selectedTheme.flareRgb);
-      root.style.setProperty('--theme-light', selectedTheme.light);
-    })();
-  </script>
-
   <script src="https://cdn.tailwindcss.com"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,13 +20,13 @@
   <style>
     :root {
       --bg: #030712;
-      --cosmic-orange: #ff6b00;
-      --cosmic-amber: #ffa500;
-      --cosmic-flare: #ff3d00;
-      --theme-primary-rgb: 255, 107, 0;
-      --theme-secondary-rgb: 255, 165, 0;
-      --theme-flare-rgb: 255, 61, 0;
-      --theme-light: #ffedd5;
+      --cosmic-orange: #10b981;
+      --cosmic-amber: #34d399;
+      --cosmic-flare: #059669;
+      --theme-primary-rgb: 16, 185, 129;
+      --theme-secondary-rgb: 52, 211, 153;
+      --theme-flare-rgb: 5, 150, 105;
+      --theme-light: #d1fae5;
       --border-soft: rgba(255,255,255,0.06);
       --grid-line: rgba(255,255,255,0.045);
       --text-mute: rgba(229,231,235,0.65);
@@ -469,7 +394,7 @@
       let DPR = Math.min(window.devicePixelRatio || 1, 2);
       let W = 0, H = 0;
 
-      const theme = window.__SELECTED_THEME__ || { hueRange: [20, 38], primaryRgb: '255, 107, 0' };
+      const theme = { hueRange: [140, 165], primaryRgb: '16, 185, 129', flareRgb: '5, 150, 105' };
 
       function resize() {
         DPR = Math.min(window.devicePixelRatio || 1, 2);
