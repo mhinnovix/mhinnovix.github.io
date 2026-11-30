@@ -367,15 +367,12 @@
             <strong>Exception for PC Live Entry:</strong> If you use the "PC Live Entry" feature to transfer data to your PC/browser extension, the relevant student data is <strong>temporarily stored</strong> in our secured database solely to facilitate this real-time transfer. This temporary data is automatically purged from our database once the transfer completes.
           </p>
 
-          <h3>1.2 AI Processing &amp; Data Logging (Free vs. Premium)</h3>
+          <h3>1.2 AI Processing &amp; Data Logging</h3>
           <p>
             When you initiate a scan, the relevant document image is transmitted securely to the Google Gemini API for optical character recognition and text extraction.
           </p>
           <p>
-            <strong>Data Logging &amp; Analysis:</strong> To analyze OCR accuracy, troubleshoot issues, and continuously improve the Service, scan inputs (images) and their corresponding text outputs may be temporarily logged in our Google AI Studio console, where they can be reviewed by the developer solely for analytical and developmental purposes.
-          </p>
-          <p>
-            <strong>Tier-Based Privacy:</strong> We are implementing a tier-based privacy model for these developer logs. For <strong>Free Tier</strong> users, this logging remains active to help us train and improve the app's accuracy. For <strong>Premium (Subscribed)</strong> users, we are transitioning to a strict ephemeral processing pipeline where developer logging is disabled, ensuring that scanned images are not retained or reviewed in our AI console after the extraction completes.
+            <strong>Data Logging &amp; Retention (All Users):</strong> To analyze OCR accuracy, troubleshoot diagnostic issues, and continuously improve the Service, scan inputs (images) and their corresponding text outputs may be temporarily logged in our Google AI Studio console under <strong>Google's default retention period of up to 55 days</strong> for <strong>all users (both Free and Premium tiers)</strong>, after which they are automatically scheduled for deletion/purge.
           </p>
           <p>
             Limited, time-bounded developer logs may be generated strictly for diagnostic and bug-fixing
@@ -687,7 +684,7 @@
 
  <!-- ─────────── Scripts ─────────── -->
   <script>
-    const fixedDate = new Date(2026, 6, 26); // 26th July, 2026
+    const fixedDate = new Date(2026, 10, 30); // 30th November, 2026
 
     function formatLegalDate(date) {
       const day = date.getDate();
