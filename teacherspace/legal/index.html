@@ -84,7 +84,7 @@ footer a{color:var(--muted)}
 <main class="legal">
   <div class="wrap">
     <h1>Terms &amp; Privacy</h1>
-    <p class="meta">Teacher Space (Android app, package <code>com.mhinnovix.teacherspace</code>) · Developer: MH Innovix · Effective date: 12 October 2026</p>
+    <p class="meta">Teacher Space (Android app, package <code>com.mhinnovix.teacherspace</code>) · Developer: MH Innovix · Effective date: 30 November 2026</p>
 
     <div class="toc">
       <a href="#terms">1. Terms of Service</a>
@@ -141,8 +141,10 @@ footer a{color:var(--muted)}
         <tr><td>Details you enter (profile, employment and school details, leave records, Mid-Day Meal entries, pay inputs, starred notices)</td><td>To provide the app's features and calculations</td><td>On your phone, and in your backup in your own Google Drive</td></tr>
         <tr><td>DISE / UDISE code (only when you type it in Profile)</td><td>To look up and fill in your school name and district</td><td>Sent to our lookup service only to return the result; not stored by us</td></tr>
         <tr><td>Standard network information (such as IP address)</td><td>Automatically received by content servers when the app downloads notices and holiday lists</td><td>Handled by those hosting providers as per their policies</td></tr>
+        <tr><td>Foreground Location (Approximate &amp; Precise — GPS Camera only)</td><td>Accessed <strong>only in the foreground</strong> while the GPS Camera screen is open (never tracked in the background), to display the mini-map tile and stamp location/address onto your photo. You can choose not to grant location permission or skip GPS Camera.</td><td>Processed ephemerally via device location services, Android Geocoder, and Google Maps SDK; not stored on MH Innovix servers</td></tr>
+        <tr><td>Camera &amp; Selected Photos (<code>CAMERA</code> / Photo Picker)</td><td>Camera is used <strong>only in the foreground</strong> inside GPS Camera to capture school or inspection photos. Gallery photos are accessed only via the system Photo Picker when you choose a photo to stamp or attach.</td><td>Stamped on-device and saved strictly locally to your device Gallery (<em>Pictures/Teacher Space/GPS Camera</em>) via MediaStore; never uploaded to MH Innovix servers</td></tr>
       </table>
-      <p>We do <strong>not</strong> collect your contacts, location, phone number, SMS, call logs or other files on your phone.</p>
+      <p>We do <strong>not</strong> collect your contacts, phone number, SMS, call logs, background location, or unrelated files on your phone.</p>
 
       <h3>2.2 Google Drive backup</h3>
       <ul>
@@ -159,18 +161,21 @@ footer a{color:var(--muted)}
         not transferred to others except as needed to provide these features or as required by law, and not read by humans except with your
         explicit permission, for security purposes, or as required by law.</p>
 
-      <h3>2.4 Files you export</h3>
-      <p>PDFs you create (for example Leave Account, Salary Projection and Mid-Day Meal reports) are saved in your phone's <em>Download/Teacher Space</em> folder. They stay on your phone and are shared only if you choose to share them.</p>
+      <h3>2.4 Files you export &amp; save</h3>
+      <p>PDFs you create (for example Leave Account, Salary Projection and Mid-Day Meal reports) are saved in your phone's <em>Download/Teacher Space</em> folder, and stamped GPS Camera photos are saved locally in <em>Pictures/Teacher Space/GPS Camera</em>. They stay on your phone and are shared only if you choose to share them.</p>
 
       <h3>2.5 Permissions on your phone</h3>
       <ul>
         <li><strong>Internet</strong> — to sign in, back up, and download notices and holiday lists.</li>
+        <li><strong>Camera (optional — GPS Camera)</strong> — used strictly in the foreground while taking geo-tagged photos.</li>
+        <li><strong>Location — Precise &amp; Approximate (optional — GPS Camera)</strong> — used strictly in the foreground while GPS Camera is open to show the mini-map and address stamp; never used in the background.</li>
+        <li><strong>Notifications (optional, Android 13+)</strong> — used to receive important notice alerts when permitted.</li>
         <li><strong>Storage (Android 9 and below only)</strong> — to save exported PDFs in the Download folder.</li>
         <li><strong>Folder access (optional)</strong> — only if you choose to show files saved before reinstalling the app.</li>
       </ul>
 
       <h3>2.6 Sharing</h3>
-      <p>We do not sell or rent your personal data. We share information only with the service providers needed to run the app (Google Firebase Authentication and Google Drive), or when required by law.</p>
+      <p>We do not sell or rent your personal data. We share information only with the service providers needed to run the app (Google Firebase Authentication and Google Drive), or when required by law. When you actively use GPS Camera, your foreground coordinates are sent ephemerally to Google Maps SDK / Android Geocoder strictly to load map tiles and street addresses (never sold or used for advertising).</p>
 
       <h3 id="delete-data">2.7 Data retention and deletion</h3>
       <p>You can delete some or all of your data at any time, with or without deleting your account:</p>
