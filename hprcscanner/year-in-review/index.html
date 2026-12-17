@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030712">
+  <title>Year in Review &amp; Community Milestones — HPRC Scanner by MH Innovix</title>
+  <meta name="description" content="Explore HPRC Scanner's Year in Review across West Bengal — 8,500+ downloads, 7,156+ teachers, 3,444+ schools, 1,30,000+ scans, 23/23 districts, and full visual story cards.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #030712;
+      --cosmic-orange: #10b981;
+      --cosmic-amber: #34d399;
+      --cosmic-flare: #059669;
+      --theme-primary-rgb: 16, 185, 129;
+      --theme-secondary-rgb: 52, 211, 153;
+      --theme-flare-rgb: 5, 150, 105;
+      --theme-light: #d1fae5;
+      --border-soft: rgba(255,255,255,0.08);
+      --grid-line: rgba(255,255,255,0.045);
+    }
+
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html, body {
+      background: var(--bg);
+      color: #e5e7eb;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+
+    .theme-text-light { color: var(--theme-light); }
+    .theme-text-primary { color: var(--cosmic-orange); }
+    .theme-text-secondary { color: var(--cosmic-amber); }
+    .theme-hover-text-primary:hover { color: var(--cosmic-orange); }
+
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 60px 60px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 90%);
+              mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 90%);
+      animation: gridShift 30s linear infinite;
+    }
+    @keyframes gridShift {
+      0%   { background-position: 0 0, 0 0; }
+      100% { background-position: 60px 60px, 60px 60px; }
+    }
+
+    .orb {
+      position: fixed; border-radius: 9999px; filter: blur(130px);
+      opacity: 0.42; z-index: 0; pointer-events: none; will-change: transform;
+    }
+    .orb.a { width: 520px; height: 520px; background: var(--cosmic-orange); top: -120px; left: -120px; animation: float1 18s ease-in-out infinite; }
+    .orb.b { width: 460px; height: 460px; background: var(--cosmic-flare); bottom: -160px; right: -100px; opacity: .25; animation: float2 22s ease-in-out infinite; }
+    .orb.c { width: 380px; height: 380px; background: #facc15; top: 38%; left: 58%; opacity: .10; animation: float3 26s ease-in-out infinite; }
+    @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(80px, 60px); } }
+    @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-60px,-70px); } }
+    @keyframes float3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-50px); } }
+
+    #cometCanvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+    .glass {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    .glass-strong {
+      background: rgba(10,12,20,0.68);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+    }
+
+    .shimmer-text {
+      background: linear-gradient(110deg, #ffffff 28%, var(--cosmic-orange) 48%, #fde047 62%, #ffffff 78%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+      filter: drop-shadow(0 0 24px rgba(var(--theme-primary-rgb),0.25));
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.35rem; border-radius: 9999px;
+      background: linear-gradient(135deg, var(--cosmic-orange) 0%, var(--cosmic-flare) 100%);
+      color: #040200; font-weight: 600;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, filter .25s;
+      box-shadow: 0 0 0 1px rgba(var(--theme-primary-rgb),0.4), 0 10px 30px -8px rgba(var(--theme-primary-rgb),0.55);
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.1); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.25rem; border-radius: 9999px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e5e7eb; font-weight: 500;
+      transition: transform .35s, background .25s, border-color .25s;
+    }
+    .btn-ghost:hover { transform: translateY(-2px); background: rgba(255,255,255,0.08); border-color: rgba(var(--theme-primary-rgb),0.45); }
+
+    .spotlight-card {
+      position: relative; overflow: hidden;
+      transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .4s;
+    }
+    .spotlight-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--theme-primary-rgb),0.12), transparent 45%);
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover { transform: translateY(-4px); border-color: rgba(var(--theme-primary-rgb),0.32); box-shadow: 0 24px 50px -20px rgba(var(--theme-primary-rgb),0.28); }
+
+    .pulse-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; background: var(--cosmic-orange); flex-shrink: 0; }
+    .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 1px solid rgba(var(--theme-primary-rgb),0.6); animation: pulse 2s ease-out infinite; }
+    @keyframes pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    .year-tab {
+      padding: .55rem 1.25rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: .9rem;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: #cbd5e1;
+      transition: all .25s ease;
+    }
+    .year-tab.active {
+      background: linear-gradient(135deg, rgba(16,185,129,0.28), rgba(250,204,21,0.18));
+      border-color: rgba(52,211,153,0.7);
+      color: #ffffff;
+      box-shadow: 0 0 24px -6px rgba(16,185,129,0.65);
+    }
+
+    .chapter-pill {
+      padding: .5rem 1.05rem;
+      border-radius: 9999px;
+      font-size: .82rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: #cbd5e1;
+      transition: all .25s ease;
+    }
+    .chapter-pill:hover { border-color: rgba(var(--theme-primary-rgb),0.45); color: #fff; }
+    .chapter-pill.active {
+      background: rgba(var(--theme-primary-rgb),0.2);
+      border-color: var(--cosmic-orange);
+      color: var(--theme-light);
+      box-shadow: 0 0 20px -6px rgba(var(--theme-primary-rgb),0.6);
+    }
+
+    .container-x { max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #07090f; }
+    ::-webkit-scrollbar-thumb { background: rgba(var(--theme-primary-rgb),0.18); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(var(--theme-primary-rgb),0.32); }
+  </style>
+</head>
+<body class="relative">
+
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="orb a" aria-hidden="true"></div>
+  <div class="orb b" aria-hidden="true"></div>
+  <div class="orb c" aria-hidden="true"></div>
+  <canvas id="cometCanvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Clean Header -->
+  <header class="fixed top-0 inset-x-0 z-50" data-testid="recap-navbar">
+    <div class="container-x mt-4">
+      <nav class="glass-strong rounded-full px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <a href="https://mhinnovix.github.io/hprcscanner/" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap" data-testid="recap-nav-logo">
+          <img src="https://mhinnovix.github.io/hprcscanner/assets/HPRCScannerLogo.png" alt="HPRC Scanner Logo" class="w-8 h-8 rounded-xl object-contain bg-white/5 shrink-0" style="box-shadow:0 0 22px -2px rgba(var(--theme-primary-rgb),.6);">
+          <span class="font-display font-semibold tracking-tight text-white">HPRC Scanner</span>
+        </a>
+
+        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+          <a href="https://mhinnovix.github.io/hprcscanner/" class="btn-ghost text-xs sm:text-sm py-2 px-4" data-testid="recap-back-home">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+            Back to Home
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.mhinnovix.hprcscanner" target="_blank" rel="noopener" class="btn-primary text-xs sm:text-sm py-2 px-4" data-testid="recap-get-app">
+            Get App
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero & Year Selector -->
+  <section class="relative z-10 pt-28 sm:pt-36 pb-10">
+    <div class="container-x text-center">
+      <div class="reveal inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6 border border-emerald-400/35">
+        <span class="pulse-dot"></span>
+        <span class="text-xs sm:text-sm theme-text-light tracking-wide font-semibold">Annual Community Recap &amp; Milestones Archive</span>
+      </div>
+
+      <h1 class="reveal font-display font-bold text-4xl sm:text-6xl leading-[1.06] text-white">
+        HPRC Scanner <span class="shimmer-text">Year in Review</span>
+      </h1>
+      <p class="reveal mt-5 max-w-2xl mx-auto text-base sm:text-lg text-gray-400 leading-relaxed">
+        Every scan, every late-night marks submission, and every school across West Bengal — organized year by year with detailed explanations and high-resolution milestone cards.
+      </p>
+
+      <!-- Multi-Year Switcher (Future years like 2027, 2028 plug directly into YEARS data below) -->
+      <div id="yearTabs" class="reveal mt-8 flex flex-wrap items-center justify-center gap-2.5" aria-label="Select Year Recap"></div>
+    </div>
+  </section>
+
+  <!-- Active Year Content Container (populated cleanly by JS per year) -->
+  <main id="yearContentRoot" class="relative z-10 pb-20"></main>
+
+  <!-- Lightbox Modal -->
+  <div id="posterLightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Milestone Poster Preview">
+    <button type="button" id="lbCloseBtn" aria-label="Close preview" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-all">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+    </button>
+
+    <button type="button" id="lbPrevBtn" aria-label="Previous poster" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-emerald-500/30 border border-white/20 text-white flex items-center justify-center transition-all">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+    </button>
+
+    <div class="max-w-xl w-full flex flex-col items-center">
+      <img id="lbImg" src="" alt="" class="max-h-[78vh] w-auto rounded-2xl border border-white/15 shadow-2xl object-contain">
+      <div class="mt-3 px-4 py-2 rounded-2xl glass-strong border border-white/15 text-center max-w-lg">
+        <div class="flex items-center justify-center gap-2.5 text-xs sm:text-sm">
+          <span id="lbNum" class="font-bold theme-text-secondary">01 / 14</span>
+          <span class="text-white font-semibold" id="lbTitle"></span>
+        </div>
+        <p id="lbDesc" class="text-xs text-gray-300 mt-1 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <button type="button" id="lbNextBtn" aria-label="Next poster" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-emerald-500/30 border border-white/20 text-white flex items-center justify-center transition-all">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/5 py-10">
+    <div class="container-x flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <div class="flex items-center gap-2.5">
+        <img src="https://mhinnovix.github.io/hprcscanner/assets/HPRCScannerLogo.png" alt="HPRC Scanner Logo" class="w-6 h-6 rounded-lg object-contain bg-white/5">
+        <span class="text-gray-300 font-medium">HPRC Scanner &bull; Built for West Bengal Educators</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://mhinnovix.github.io/hprcscanner/" class="theme-hover-text-primary transition-colors">Home</a>
+        <a href="https://mhinnovix.github.io/hprcscanner/legal" class="theme-hover-text-primary transition-colors">Privacy &amp; Legal</a>
+        <a href="mailto:mhinnovix@gmail.com" class="theme-hover-text-primary transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Scroll reveal helper =====
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i % 4) * 60 + 'ms';
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ===== Year-by-Year Structured Archive (Add 2027, 2028... entries cleanly right here) =====
+    const YEAR_ARCHIVE = [
+      {
+        year: '2026',
+        badge: 'Launch Year • Dec 17 Edition',
+        headline: 'From First Launch to #1 Across West Bengal',
+        summary: 'Launched on March 1, 2026 as Bengal’s very first dedicated HPRC Scanner & Banglar Shiksha marks assistant — adopted across all 23 civil districts within its inaugural year.',
+        stats: [
+          { label: 'Google Play Store', value: '8,500+', sub: 'Downloads • 4.5★+ Rating', accent: 'text-amber-300', border: 'border-amber-400/30' },
+          { label: 'Verified Teachers', value: '7,156+', sub: 'Registered WB educators', accent: 'theme-text-secondary', border: 'border-emerald-400/30' },
+          { label: 'Schools Reached', value: '3,444+', sub: '495+ multi-teacher campuses', accent: 'text-sky-300', border: 'border-sky-400/30' },
+          { label: 'Bengal Reach', value: '23 / 23', sub: '100% WB civil districts covered', accent: 'theme-text-primary', border: 'border-emerald-400/30' },
+          { label: 'AI Report Scans', value: '1,30,000+', sub: '5,143 scans in 1 peak day', accent: 'text-pink-300', border: 'border-pink-400/30' },
+          { label: 'Est. Time Saved', value: '4,333+ hrs', sub: '= 541+ full 8-hr school days', accent: 'text-yellow-300', border: 'border-yellow-400/30' },
+          { label: 'Portal Auto-Fills', value: '19,097+', sub: '1,469 in a single peak day', accent: 'theme-text-secondary', border: 'border-emerald-400/30' },
+          { label: 'School Mediums', value: '10 Languages', sub: 'Bengali, English & 8 more', accent: 'text-purple-300', border: 'border-purple-400/30' }
+        ],
+        baseUrl: 'https://mhinnovix.github.io/hprcscanner/assets/year-review-2026/',
+        chapters: [
+          { id: 'all', label: 'All Stories (14)' },
+          { id: 'launch', label: 'Launch & Bengal Reach (4)' },
+          { id: 'product', label: 'Teacher Habits & Upgrades (3)' },
+          { id: 'scale', label: 'Scorecard & Districts (4)' },
+          { id: 'heroes', label: 'Records & Top Teachers (3)' }
+        ],
+        posters: [
+          {
+            num: '01',
+            chapter: 'launch',
+            tag: 'New Year Greetings',
+            file: '01_happy_new_year_2027.webp',
+            title: 'Happy New Year Dear Teachers!',
+            caption: 'Warm New Year 2027 wishes to every primary and upper-primary educator in West Bengal who embraced smarter digital workflows in 2026.',
+            highlights: ['2027 Community Greeting', 'Less Stress & Paperwork', 'More Classroom Time']
+          },
+          {
+            num: '02',
+            chapter: 'launch',
+            tag: 'Play Store Pioneer',
+            file: '02_playstore_pioneer_milestone.webp',
+            title: 'First to Launch. #1 Across Bengal.',
+            caption: 'Released on March 1, 2026 as the very first dedicated HPRC Scanner & Banglar Shiksha marks auto-fill companion — crossing 8,500+ downloads with a 4.5★+ Play Store rating.',
+            highlights: ['Launched 1 March 2026', '8,500+ Downloads', '4.5★+ Rating']
+          },
+          {
+            num: '03',
+            chapter: 'launch',
+            tag: '100% State Coverage',
+            file: '03_100_percent_bengal_reach.webp',
+            title: 'Every Corner of West Bengal',
+            caption: 'Verified schools from every single one of West Bengal’s 23 civil districts (25 of 26 educational districts) used HPRC Scanner — from Darjeeling hills to the Sundarbans.',
+            highlights: ['23 / 23 Civil Districts', '25 / 26 Edu. Districts', '100% Bengal Reach']
+          },
+          {
+            num: '04',
+            chapter: 'launch',
+            tag: 'Inclusive Mediums',
+            file: '04_multilingual_bengal.webp',
+            title: '10 Languages. One Unified App.',
+            caption: 'Built around Bengali and English, the app actively supported teachers across 8 additional school mediums: Sanskrit, Hindi, Arabic, Urdu, Santhali, Nepali, Telugu, and Odia.',
+            highlights: ['Bengali & English Core', 'Madrasah & Hill Belts', '10 Total Mediums']
+          },
+          {
+            num: '05',
+            chapter: 'product',
+            tag: 'HPRC Wrapped',
+            file: '05_teacher_favorites_wrapped.webp',
+            title: 'Teacher Favorites 2026',
+            caption: 'Class V led scanning volume with 56.8% share, followed by Class I (15.5%) and Class IV (9.3%). Portrait Format 1 was the overwhelming PDF favorite chosen by 83.5% of educators.',
+            highlights: ['Class V #1 (56.8%)', 'Format 1 Portrait (83.5%)', 'Classes I–VIII Supported']
+          },
+          {
+            num: '06',
+            chapter: 'product',
+            tag: '24-Hour Clock',
+            file: '06_portal_rush_hour.webp',
+            title: 'When Bengal’s Teachers Worked',
+            caption: 'Analyzing 100+ active Banglar Shiksha submission days revealed two distinct work waves: the midday school rush (11 AM – 3 PM, peaking at 12–1 PM) and a dedicated home night shift (7 PM – 10 PM).',
+            highlights: ['Peak Hour: 12–1 PM', 'Midday Rush: 11 AM–3 PM', 'Night Shift: 7–10 PM']
+          },
+          {
+            num: '07',
+            chapter: 'product',
+            tag: 'Delivered Features',
+            file: '07_features_delivered_2026.webp',
+            title: 'Everything Delivered for Teachers',
+            caption: 'Shipped major workflow upgrades throughout 2026 based on teacher feedback: 1-tap AI scan, live 26-district portal health checker, Google Drive backup, custom school PDF headers, and strict auto totals.',
+            highlights: ['Custom DISE PDF Header', 'Strict 3-Term Totals', 'Google Drive Backup']
+          },
+          {
+            num: '08',
+            chapter: 'scale',
+            tag: 'Grand Scorecard',
+            file: '08_2026_grand_scorecard.webp',
+            title: '2026 By the Numbers',
+            caption: 'In 2026, 7,156+ teachers across 3,444+ unique schools completed 1,30,000+ AI report scans — giving back 4,333+ manual data-entry hours (equivalent to 541+ full 8-hour school days).',
+            highlights: ['7,156+ Teachers', '1,30,000+ AI Scans', '541+ 8-Hr Days Saved']
+          },
+          {
+            num: '09',
+            chapter: 'scale',
+            tag: 'District Leaderboard',
+            file: '09_top_districts_leaderboard.webp',
+            title: 'Top 10 Active Districts of Bengal',
+            caption: 'Murshidabad led West Bengal with 343 active verified schools, followed closely by Paschim Medinipur (309), South 24 Parganas (300), North 24 Parganas (290), and Purba Bardhaman (283).',
+            highlights: ['#1 Murshidabad (343)', '#2 Paschim Medinipur (309)', '#3 South 24 Parganas (300)']
+          },
+          {
+            num: '10',
+            chapter: 'scale',
+            tag: 'Staffroom Teamwork',
+            file: '10_whole_school_teamwork.webp',
+            title: 'Whole-School Teamwork',
+            caption: 'Word-of-mouth inside staffrooms powered adoption: 495+ schools had multiple teachers using the app together, 26+ campuses had 5+ staff on board, and top schools reached 14 active teachers.',
+            highlights: ['495+ Multi-Teacher Schools', '26+ With 5+ Staff', 'Max 14 Staff / School']
+          },
+          {
+            num: '11',
+            chapter: 'scale',
+            tag: 'Teacher Effort',
+            file: '11_dedication_behind_results.webp',
+            title: 'Dedication Behind Every Result',
+            caption: '85.9% (16,395) of portal uploads occurred in the Nov–Dec deadline sprint — including 3,402 late-night uploads (9 PM–5 AM) and 1,565 Sunday submissions, with Wednesday (3,597) ranking #1.',
+            highlights: ['85.9% Nov–Dec Sprint', '3,402 Late-Night Uploads', '1,565 Sunday Uploads']
+          },
+          {
+            num: '12',
+            chapter: 'heroes',
+            tag: 'Records & Scale',
+            file: '12_2026_records_broken.webp',
+            title: 'Records Broken Together',
+            caption: 'Peak deadlines tested everything and held firm: 19,097+ successful Banglar Shiksha auto-fills overall, 1,469 portal uploads on Dec 16 alone, and 5,143 AI report scans in one day on June 29, 2026.',
+            highlights: ['19,097+ Portal Auto-Fills', '5,143 Peak Scans/Day', '213 in 100+ Scans Club']
+          },
+          {
+            num: '13',
+            chapter: 'heroes',
+            tag: 'Hall of Fame',
+            file: '13_top_teachers_hall_of_fame.webp',
+            title: 'Top 5 Scanning Teachers of 2026',
+            caption: 'Honoring the Top 5 highest-scanning educators across Murshidabad, Nadia, Hooghly, and North 24 Parganas (led by 710 scans from #1) alongside 213 teachers in the 100+ Scans Club — names masked for privacy.',
+            highlights: ['#1: 710 Scans', 'Top 5: 486–710 Scans', 'Privacy Masked']
+          },
+          {
+            num: '14',
+            chapter: 'heroes',
+            tag: 'Closing Note',
+            file: '14_thank_you_closing.webp',
+            title: 'Grateful for Every Teacher',
+            caption: 'Your trust, reviews, and suggestions transformed an everyday classroom idea into West Bengal’s #1 HPRC companion. Thank you for making 2026 unforgettable!',
+            highlights: ['Built With Teacher Feedback', 'Available on Play Store', 'See You in 2027']
+          }
+        ]
+      }
+    ];
+
+    const yearTabsEl = document.getElementById('yearTabs');
+    const yearRoot = document.getElementById('yearContentRoot');
+    const lb = document.getElementById('posterLightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbNum = document.getElementById('lbNum');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbCloseBtn = document.getElementById('lbCloseBtn');
+    const lbPrevBtn = document.getElementById('lbPrevBtn');
+    const lbNextBtn = document.getElementById('lbNextBtn');
+
+    let currentYearObj = YEAR_ARCHIVE[0];
+    let currentChapter = 'all';
+    let visiblePosters = [];
+    let lbIndex = 0;
+
+    function renderYearTabs() {
+      yearTabsEl.innerHTML = '';
+      YEAR_ARCHIVE.forEach((yObj) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'year-tab' + (yObj.year === currentYearObj.year ? ' active' : '');
+        btn.textContent = `${yObj.year} Year in Review`;
+        btn.addEventListener('click', () => {
+          currentYearObj = yObj;
+          currentChapter = 'all';
+          renderYearTabs();
+          renderYearBody();
+        });
+        yearTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderYearBody() {
+      const y = currentYearObj;
+      visiblePosters = currentChapter === 'all'
+        ? y.posters.slice()
+        : y.posters.filter(p => p.chapter === currentChapter);
+
+      const statsHtml = y.stats.map(st => `
+        <div class="glass spotlight-card rounded-2xl p-5 border ${st.border}">
+          <div class="text-[11px] uppercase tracking-wider font-bold ${st.accent}">${st.label}</div>
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1.5 whitespace-nowrap">${st.value}</div>
+          <div class="text-xs text-gray-400 mt-1">${st.sub}</div>
+        </div>
+      `).join('');
+
+      const chaptersHtml = y.chapters.map(ch => `
+        <button type="button" class="chapter-pill ${ch.id === currentChapter ? 'active' : ''}" data-chapter="${ch.id}">
+          ${ch.label}
+        </button>
+      `).join('');
+
+      const cardsHtml = visiblePosters.map((p, idx) => {
+        const chips = p.highlights.map(h =>
+          `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 border border-white/10 text-gray-200">${h}</span>`
+        ).join('');
+        return `
+          <article class="glass-strong spotlight-card rounded-3xl p-4 sm:p-5 flex flex-col border border-white/10" data-testid="recap-card-${p.num}">
+            <button type="button" class="poster-open group relative overflow-hidden rounded-2xl bg-slate-950/70 border border-white/10 aspect-[4/5] w-full focus:outline-none focus:ring-2 focus:ring-emerald-400" data-idx="${idx}" aria-label="Zoom ${p.title} (${p.num}/14)">
+              <img src="${y.baseUrl + p.file}" alt="${p.title} - HPRC Scanner ${y.year}" loading="lazy" width="1080" height="1350" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-white/20 text-[11px] font-semibold text-white backdrop-blur-sm">
+                Tap to Zoom
+              </span>
+            </button>
+
+            <div class="pt-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider theme-text-secondary">${p.tag}</span>
+                  <span class="text-xs font-bold text-gray-400">${p.num} / ${String(y.posters.length).padStart(2, '0')}</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white leading-snug">${p.title}</h3>
+                <p class="text-sm text-gray-300 mt-2 leading-relaxed">${p.caption}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/5 flex flex-wrap gap-1.5">
+                ${chips}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      yearRoot.innerHTML = `
+        <div class="container-x">
+          <!-- Year Overview Banner -->
+          <div class="glass-strong rounded-3xl p-6 sm:p-8 border border-emerald-400/25 mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 border border-emerald-400/35 theme-text-light mb-3">${y.badge}</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">${y.headline}</h2>
+                <p class="text-sm sm:text-base text-gray-300 mt-2 max-w-3xl leading-relaxed">${y.summary}</p>
+              </div>
+              <div class="shrink-0">
+                <a href="https://play.google.com/store/apps/details?id=com.mhinnovix.hprcscanner" target="_blank" rel="noopener" class="btn-primary text-sm whitespace-nowrap">
+                  Try HPRC Scanner
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 Executive Stat Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12">
+            ${statsHtml}
+          </div>
+
+          <!-- Explained Story Chapters Header + Filters -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+            <div>
+              <span class="text-xs uppercase tracking-[0.22em] theme-text-primary font-bold">Visual Story &amp; Context</span>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1.5">All ${y.posters.length} Milestone Posters Explained</h2>
+              <p class="text-sm text-gray-400 mt-1">Read the full story behind every milestone below or click any poster to view full size.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${chaptersHtml}
+            </div>
+          </div>
+
+          <!-- Spacious 2-3 Column Explained Poster Grid -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+
+      yearRoot.querySelectorAll('.chapter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentChapter = btn.dataset.chapter || 'all';
+          renderYearBody();
+        });
+      });
+
+      yearRoot.querySelectorAll('.poster-open').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.idx || '0', 10);
+          openLightbox(idx);
+        });
+      });
+
+      yearRoot.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+
+    function updateLightbox() {
+      const p = visiblePosters[lbIndex];
+      if (!p) return;
+      lbImg.src = currentYearObj.baseUrl + p.file;
+      lbImg.alt = `${p.title} - HPRC Scanner ${currentYearObj.year}`;
+      lbNum.textContent = `${p.num} / ${String(currentYearObj.posters.length).padStart(2, '0')}`;
+      lbTitle.textContent = p.title;
+      lbDesc.textContent = p.caption;
+    }
+
+    function openLightbox(idx) {
+      lbIndex = idx;
+      updateLightbox();
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    lbCloseBtn.addEventListener('click', closeLightbox);
+    lbPrevBtn.addEventListener('click', () => {
+      lbIndex = (lbIndex - 1 + visiblePosters.length) % visiblePosters.length;
+      updateLightbox();
+    });
+    lbNextBtn.addEventListener('click', () => {
+      lbIndex = (lbIndex + 1) % visiblePosters.length;
+      updateLightbox();
+    });
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + visiblePosters.length) % visiblePosters.length; updateLightbox(); }
+      if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % visiblePosters.length; updateLightbox(); }
+    });
+
+    renderYearTabs();
+    renderYearBody();
+
+    // ===== Subtle Falling Star Canvas =====
+    (function () {
+      const canvas = document.getElementById('cometCanvas');
+      const ctx = canvas.getContext('2d');
+      let DPR = Math.min(window.devicePixelRatio || 1, 2);
+      let W = 0, H = 0;
+
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = W * DPR; canvas.height = H * DPR;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const meteors = [];
+      function spawnMeteor() {
+        const angle = (Math.PI / 180) * (35 + Math.random() * 45);
+        const speed = 1.0 + Math.random() * 1.1;
+        meteors.push({
+          x: Math.random() * (W * 0.9),
+          y: -50,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          length: 75 + Math.random() * 75,
+          radius: 1.8,
+          life: 1,
+          decay: 0.002 + Math.random() * 0.002,
+          angle
+        });
+      }
+      spawnMeteor();
+
+      function step() {
+        ctx.clearRect(0, 0, W, H);
+        if (meteors.length < 2 && Math.random() < 0.007) spawnMeteor();
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.x += m.vx; m.y += m.vy; m.life -= m.decay;
+          if (m.x > W + 150 || m.y > H + 150 || m.life <= 0) { meteors.splice(i, 1); continue; }
+          const tx = m.x - Math.cos(m.angle) * m.length;
+          const ty = m.y - Math.sin(m.angle) * m.length;
+          const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+          grad.addColorStop(0, `rgba(255,255,255,${m.life * 0.9})`);
+          grad.addColorStop(0.25, `rgba(16,185,129,${m.life * 0.7})`);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.lineWidth = m.radius * 2;
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = grad;
+          ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+  </script>
+</body>
+</html>
