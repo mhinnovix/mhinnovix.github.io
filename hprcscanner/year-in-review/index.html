@@ -149,24 +149,6 @@
       box-shadow: 0 0 24px -6px rgba(16,185,129,0.65);
     }
 
-    .chapter-pill {
-      padding: .5rem 1.05rem;
-      border-radius: 9999px;
-      font-size: .82rem;
-      font-weight: 600;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.03);
-      color: #cbd5e1;
-      transition: all .25s ease;
-    }
-    .chapter-pill:hover { border-color: rgba(var(--theme-primary-rgb),0.45); color: #fff; }
-    .chapter-pill.active {
-      background: rgba(var(--theme-primary-rgb),0.2);
-      border-color: var(--cosmic-orange);
-      color: var(--theme-light);
-      box-shadow: 0 0 20px -6px rgba(var(--theme-primary-rgb),0.6);
-    }
-
     .container-x { max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
 
     ::-webkit-scrollbar { width: 10px; }
@@ -282,12 +264,12 @@
       {
         year: '2026',
         badge: 'Launch Year • Dec 17 Edition',
-        headline: 'From First Launch to #1 Across West Bengal',
-        summary: 'Launched on March 1, 2026 as Bengal’s very first dedicated HPRC Scanner & Banglar Shiksha marks assistant — adopted across all 23 civil districts within its inaugural year.',
+        headline: 'From First Idea to Statewide Success',
+        summary: 'Launched on March 1, 2026 when no dedicated app existed to solve HPRC manual marks entry — adopted across all 23 civil districts of West Bengal within its inaugural year.',
         stats: [
           { label: 'Google Play Store', value: '8,500+', sub: 'Downloads • 4.5★+ Rating', accent: 'text-amber-300', border: 'border-amber-400/30' },
           { label: 'Verified Teachers', value: '7,156+', sub: 'Registered WB educators', accent: 'theme-text-secondary', border: 'border-emerald-400/30' },
-          { label: 'Schools Reached', value: '3,444+', sub: '495+ multi-teacher campuses', accent: 'text-sky-300', border: 'border-sky-400/30' },
+          { label: 'Schools Reached', value: '3,444+', sub: '403+ multi-teacher campuses', accent: 'text-sky-300', border: 'border-sky-400/30' },
           { label: 'Bengal Reach', value: '23 / 23', sub: '100% WB civil districts covered', accent: 'theme-text-primary', border: 'border-emerald-400/30' },
           { label: 'AI Report Scans', value: '1,30,000+', sub: '5,143 scans in 1 peak day', accent: 'text-pink-300', border: 'border-pink-400/30' },
           { label: 'Est. Time Saved', value: '4,333+ hrs', sub: '= 541+ full 8-hr school days', accent: 'text-yellow-300', border: 'border-yellow-400/30' },
@@ -295,13 +277,6 @@
           { label: 'School Mediums', value: '10 Languages', sub: 'Bengali, English & 8 more', accent: 'text-purple-300', border: 'border-purple-400/30' }
         ],
         baseUrl: 'https://mhinnovix.github.io/hprcscanner/assets/year-review-2026/',
-        chapters: [
-          { id: 'all', label: 'All Stories (14)' },
-          { id: 'launch', label: 'Launch & Bengal Reach (4)' },
-          { id: 'product', label: 'Teacher Habits & Upgrades (3)' },
-          { id: 'scale', label: 'Scorecard & Districts (4)' },
-          { id: 'heroes', label: 'Records & Top Teachers (3)' }
-        ],
         posters: [
           {
             num: '01',
@@ -315,11 +290,11 @@
           {
             num: '02',
             chapter: 'launch',
-            tag: 'Play Store Pioneer',
+            tag: 'Category Creator',
             file: '02_playstore_pioneer_milestone.webp',
-            title: 'First to Launch. #1 Across Bengal.',
-            caption: 'Released on March 1, 2026 as the very first dedicated HPRC Scanner & Banglar Shiksha marks auto-fill companion — crossing 8,500+ downloads with a 4.5★+ Play Store rating.',
-            highlights: ['Launched 1 March 2026', '8,500+ Downloads', '4.5★+ Rating']
+            title: 'First to Solve It. Trusted Across Bengal.',
+            caption: 'Released on March 1, 2026 when no dedicated app existed for HPRC manual marks entry — growing to 8,500+ Play Store downloads and a 4.5★+ rating through real classroom success.',
+            highlights: ['First of Its Kind', '8,500+ Downloads', '4.5★+ Rating']
           },
           {
             num: '03',
@@ -390,8 +365,8 @@
             tag: 'Staffroom Teamwork',
             file: '10_whole_school_teamwork.webp',
             title: 'Whole-School Teamwork',
-            caption: 'Word-of-mouth inside staffrooms powered adoption: 495+ schools had multiple teachers using the app together, 26+ campuses had 5+ staff on board, and top schools reached 14 active teachers.',
-            highlights: ['495+ Multi-Teacher Schools', '26+ With 5+ Staff', 'Max 14 Staff / School']
+            caption: 'Word-of-mouth inside staffrooms powered adoption: 403+ schools had multiple teachers using the app on distinct devices, 23+ campuses had 5+ staff on board, and the top school reached 13 active teachers.',
+            highlights: ['403+ Multi-Teacher Schools', '23+ With 5+ Staff', 'Max 13 Staff / School']
           },
           {
             num: '11',
@@ -426,7 +401,7 @@
             tag: 'Closing Note',
             file: '14_thank_you_closing.webp',
             title: 'Grateful for Every Teacher',
-            caption: 'Your trust, reviews, and suggestions transformed an everyday classroom idea into West Bengal’s #1 HPRC companion. Thank you for making 2026 unforgettable!',
+            caption: 'Your trust, reviews, and suggestions turned a brand-new idea into West Bengal’s most trusted HPRC companion. Thank you for making 2026 unforgettable!',
             highlights: ['Built With Teacher Feedback', 'Available on Play Store', 'See You in 2027']
           }
         ]
@@ -445,7 +420,6 @@
     const lbNextBtn = document.getElementById('lbNextBtn');
 
     let currentYearObj = YEAR_ARCHIVE[0];
-    let currentChapter = 'all';
     let visiblePosters = [];
     let lbIndex = 0;
 
@@ -458,7 +432,6 @@
         btn.textContent = `${yObj.year} Year in Review`;
         btn.addEventListener('click', () => {
           currentYearObj = yObj;
-          currentChapter = 'all';
           renderYearTabs();
           renderYearBody();
         });
@@ -468,9 +441,7 @@
 
     function renderYearBody() {
       const y = currentYearObj;
-      visiblePosters = currentChapter === 'all'
-        ? y.posters.slice()
-        : y.posters.filter(p => p.chapter === currentChapter);
+      visiblePosters = y.posters.slice();
 
       const statsHtml = y.stats.map(st => `
         <div class="glass spotlight-card rounded-2xl p-4 sm:p-5 border ${st.border}">
@@ -478,12 +449,6 @@
           <div class="font-display text-xl sm:text-2xl xl:text-3xl font-extrabold text-white mt-1.5 leading-tight">${st.value}</div>
           <div class="text-xs text-gray-400 mt-1">${st.sub}</div>
         </div>
-      `).join('');
-
-      const chaptersHtml = y.chapters.map(ch => `
-        <button type="button" class="chapter-pill ${ch.id === currentChapter ? 'active' : ''}" data-chapter="${ch.id}">
-          ${ch.label}
-        </button>
       `).join('');
 
       const cardsHtml = visiblePosters.map((p, idx) => {
@@ -540,16 +505,11 @@
             ${statsHtml}
           </div>
 
-          <!-- Explained Story Chapters Header + Filters -->
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
-            <div>
-              <span class="text-xs uppercase tracking-[0.22em] theme-text-primary font-bold">Visual Story &amp; Context</span>
-              <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1.5">All ${y.posters.length} Milestone Posters Explained</h2>
-              <p class="text-sm text-gray-400 mt-1">Read the full story behind every milestone below or click any poster to view full size.</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${chaptersHtml}
-            </div>
+          <!-- Explained Story Header -->
+          <div class="mb-7">
+            <span class="text-xs uppercase tracking-[0.22em] theme-text-primary font-bold">Visual Story &amp; Context</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1.5">All ${y.posters.length} Milestone Posters Explained</h2>
+            <p class="text-sm text-gray-400 mt-1">Read the full story behind every milestone below or click any poster to view full size.</p>
           </div>
 
           <!-- Spacious 2-3 Column Explained Poster Grid -->
@@ -558,13 +518,6 @@
           </div>
         </div>
       `;
-
-      yearRoot.querySelectorAll('.chapter-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentChapter = btn.dataset.chapter || 'all';
-          renderYearBody();
-        });
-      });
 
       yearRoot.querySelectorAll('.poster-open').forEach(btn => {
         btn.addEventListener('click', () => {
