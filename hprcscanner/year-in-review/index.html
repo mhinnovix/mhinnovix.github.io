@@ -479,9 +479,9 @@
         : y.posters.filter(p => p.chapter === currentChapter);
 
       const statsHtml = y.stats.map(st => `
-        <div class="glass spotlight-card rounded-2xl p-5 border ${st.border}">
+        <div class="glass spotlight-card rounded-2xl p-4 sm:p-5 border ${st.border}">
           <div class="text-[11px] uppercase tracking-wider font-bold ${st.accent}">${st.label}</div>
-          <div class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1.5 whitespace-nowrap">${st.value}</div>
+          <div class="font-display text-xl sm:text-2xl xl:text-3xl font-extrabold text-white mt-1.5 leading-tight">${st.value}</div>
           <div class="text-xs text-gray-400 mt-1">${st.sub}</div>
         </div>
       `).join('');
@@ -542,7 +542,7 @@
           </div>
 
           <!-- 8 Executive Stat Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12">
             ${statsHtml}
           </div>
 
